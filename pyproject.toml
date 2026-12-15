@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lab-instrument"
+version = "0.1.0"
+description = "QCoDeS drivers for the lab instruments (PerkinElmer 7225, Mercury iTC, Keithley 7001, Yokogawa FG120)"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Benoit Jouault" }]
+dependencies = ["numpy", "qcodes", "pyvisa"]
+
+[project.optional-dependencies]
+dev = ["pytest", "pyvisa-sim"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

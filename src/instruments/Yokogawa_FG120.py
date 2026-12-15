@@ -30,6 +30,7 @@ class YokogawaFG120(VisaInstrument):
     offset: Parameter
     amplitude: Parameter
     frequency: Parameter
+    Vac_rms: Parameter
 
     def __init__(
         self,
@@ -70,5 +71,15 @@ class YokogawaFG120(VisaInstrument):
             vals=Numbers(1e-6, 1e7),
         )
 
+        # Amplitude en Vrms (valable pour une sinusoïde : Vpp = 2√2 · Vrms)
+        self.Vac_rms = self.add_parameter(
+            "Vac_rms",
+            label="Amplitude (rms, sine)",
+            unit="V",
+            get_cmd=lambda: self.amplitude() / (2 * 2 ** 0.5),
+            set_cmd=lambda v: self.amplitude(v * 2 * 2 ** 0.5),
+            vals=Numbers(0, 20 / (2 * 2 ** 0.5)),
+        )
+
         self.connect_message()
-        
+

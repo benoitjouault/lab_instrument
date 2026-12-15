@@ -1,0 +1,79 @@
+spec: "1.1"
+devices:
+  lockin7225:
+    eom:
+      GPIB INSTR:
+        q: "\n"
+        r: "\n"
+    error: ERROR
+    dialogues:
+      - q: "X."
+        r: "1.0E-03"
+      - q: "Y."
+        r: "-2.5E-04"
+      - q: "XY."
+        r: "1.0E-03,-2.5E-04"
+      - q: "MAG."
+        r: "1.031E-03"
+      - q: "PHA."
+        r: "-14.04"
+      - q: "FRQ."
+        r: "17.000"
+      - q: "SENS."
+        r: "1.0E-03"
+      - q: "TC."
+        r: "1.0E-01"
+      - q: "ID"
+        r: "7225"
+      - q: "VER"
+        r: "1.04"
+    properties:
+      osc_freq:
+        default: 17.0
+        getter:
+          q: "OF."
+          r: "{:.3f}"
+        setter:
+          q: "OF. {:f}"
+        specs:
+          type: float
+      osc_amp:
+        default: 0.011
+        getter:
+          q: "OA."
+          r: "{:.6f}"
+        setter:
+          q: "OA. {:f}"
+        specs:
+          type: float
+      sens:
+        default: 21
+        getter:
+          q: "SENS"
+          r: "{:d}"
+        setter:
+          q: "SENS {:d}"
+        specs:
+          type: int
+      tc:
+        default: 10
+        getter:
+          q: "TC"
+          r: "{:d}"
+        setter:
+          q: "TC {:d}"
+        specs:
+          type: int
+      dac1:
+        default: 0.0
+        getter:
+          q: "DAC. 1"
+          r: "{:.4f}"
+        setter:
+          q: "DAC. 1 {:f}"
+        specs:
+          type: float
+
+resources:
+  GPIB0::13::INSTR:
+    device: lockin7225
